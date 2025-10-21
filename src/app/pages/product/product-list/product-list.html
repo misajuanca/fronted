@@ -1,0 +1,38 @@
+<div class="container">
+  <h2>Gestión de Productos</h2>
+  <button class="btn btn-primary mb-3" [routerLink]="['/pages/product/form']">
+    Nuevo Producto
+  </button>
+
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Stock</th>
+        <th>Precio</th>
+        <th>Categoría</th>
+        <th>Laboratorio</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of products">
+        <td>{{ p.id_product }}</td>
+        <td>{{ p.name }}</td>
+        <td>{{ p.stock }}</td>
+        <td>{{ p.unit_price | currency }}</td>
+        <td>{{ p.category.name }}</td>
+        <td>{{ p.laboratory.name }}</td>
+        <td>
+          <button class="btn btn-warning btn-sm" [routerLink]="['/pages/product/form', p.id_product]">
+            Editar
+          </button>
+          <button class="btn btn-danger btn-sm ms-2" (click)="delete(p.id_product)">
+            Eliminar
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
